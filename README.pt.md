@@ -11,6 +11,8 @@
 
 Um verificador «integridade + saúde em tempo de execução» sem dependências para plugins do DeepSeek Harness: as duas camadas estáticas rodam offline, o smoke dinâmico inicia uma composição em um sandbox descartável e o veredicto é legível no código de saída.
 
+Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+
 [Instalação](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
@@ -58,7 +60,6 @@ Em uma linha: **sem dependências, capaz de operar offline (`--only R,K`), e tra
 ![dsh-clinic: execução real de terminal](docs/assets/dsh-clinic-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
-
 
 ## Instalação em três passos
 

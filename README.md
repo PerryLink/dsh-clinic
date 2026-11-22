@@ -11,6 +11,8 @@
 
 面向 DeepSeek Harness 插件的零依赖「完整性 + 运行健康」检测器：静态两层可离线跑，动态冒烟在一次性沙箱里启动组合，结论落在退出码上。
 
+最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.1`（2026-11-22）。
+
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)

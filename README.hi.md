@@ -11,6 +11,8 @@
 
 DeepSeek Harness प्लगइनों के लिए शून्य-निर्भरता वाला «अखंडता + रनटाइम स्वास्थ्य» परीक्षक: दोनों स्टैटिक परतें ऑफ़लाइन चलती हैं, डायनामिक स्मोक एक बार इस्तेमाल होने वाले सैंडबॉक्स में कंपोज़िशन बूट करता है, और निर्णय निकास कोड से पढ़ा जा सकता है।
 
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
@@ -58,7 +60,6 @@ dsh plugin --profile <name> add dsh-clinic
 ![dsh-clinic का असली टर्मिनल रन](docs/assets/dsh-clinic-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
-
 
 ## तीन चरणों में शुरुआत
 
