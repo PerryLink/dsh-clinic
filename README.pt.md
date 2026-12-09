@@ -76,6 +76,8 @@ Em uma linha: **sem dependências, capaz de operar offline (`--only R,K`), e tra
 
    O `package.json` declara `dsh.bundle.patch` → `cordis.patch.yml`, então ele instala como bundle do DSH e também funciona como CLI independente (`node doctor.mjs` / `npx dsh-clinic`).
 
+   > **Migração do pacote antigo**: se o perfil ainda tem `@perrylink/dsh-plugin-doctor`, execute `dsh plugin --profile <name> remove @perrylink/dsh-plugin-doctor` antes de instalar `dsh-clinic`. **Não instale os dois** — os dois pacotes inserem a mesma linha `id: plugin-doctor`, então `--dump-config` mostra duas linhas com o mesmo id e `plugin_doctor` / `/doctor` são registrados duas vezes. Passos completos: [MIGRATION.md](MIGRATION.md).
+
 2. **Montar** (a forma bundle insere uma linha; nenhuma chave de configuração é necessária):
 
    ```yaml

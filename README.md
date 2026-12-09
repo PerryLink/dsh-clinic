@@ -76,6 +76,8 @@ dsh plugin --profile <name> add dsh-clinic
 
    `package.json` 声明了 `dsh.bundle.patch` → `cordis.patch.yml`，所以它既能作为 DSH bundle 装入 profile，也能脱离宿主当 CLI 用（`node doctor.mjs` / `npx dsh-clinic`）。
 
+   > **从旧包迁移**：如果 profile 里还装着 `@perrylink/dsh-plugin-doctor`，先 `dsh plugin --profile <name> remove @perrylink/dsh-plugin-doctor`，再装 `dsh-clinic`。**不要新旧同装**——两个包插入同一行 `id: plugin-doctor`，同装会让 `--dump-config` 出现两行同 id，并同时注册 `plugin_doctor` 与 `/doctor`。完整步骤与核对命令见 [MIGRATION.md](MIGRATION.md)。
+
 2. **挂载**（bundle 形态自动插入一行；无需任何配置键）：
 
    ```yaml

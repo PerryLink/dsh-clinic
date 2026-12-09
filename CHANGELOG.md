@@ -2,7 +2,14 @@
 
 ## [Unreleased]
 
-- Compatibility: declare DeepSeek Harness 0.2.3-alpha.1 support (>=0.2.3-0 <0.3.0-0 in engines.dsh and every @deepseek-ai/dsh-* peer range) and refresh README verification stamps.
+## [0.8.3] - 2026-12-09
+
+### Changed
+
+- Compatibility: declare DeepSeek Harness 0.2.3-alpha.1 support (`>=0.2.3-0 <0.3.0-0` in `engines.dsh`) and refresh the README verification stamp to `dsh-v0.2.3-alpha.1` (2026-11-22).
+- Docs: correct the package-name note that shipped in the 0.8.2 npm tarball. That README still claimed the bare npm name `dsh-clinic` belonged to Xrainsmile/DSH-Plugin-Doctor and told users to **never run `npx dsh-clinic`**; the colliding bare name is `dsh-plugin-doctor`, and `npx dsh-clinic` is this package. 0.8.3 is the first published tarball with the corrected text.
+- Docs: `MIGRATION.md` and all five READMEs now say to remove `@perrylink/dsh-plugin-doctor` (`dsh plugin --profile <name> remove ...`) before installing `dsh-clinic`, and warn that installing both produces two `dsh --dump-config` rows with the same `plugin-doctor` id (plus duplicate `plugin_doctor` / `/doctor` registrations).
+- Packaging: the npm tarball now ships the five README editions and `docs/assets/*` (`files[]` was widened on `main` after 0.8.2). No runtime code changes.
 
 ## [0.8.2] - 2026-11-03
 
