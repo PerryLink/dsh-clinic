@@ -76,6 +76,8 @@ dsh plugin --profile <name> add dsh-clinic
 
    `package.json` में `dsh.bundle.patch` → `cordis.patch.yml` घोषित है, इसलिए यह DSH bundle के रूप में इंस्टॉल होता है और स्वतंत्र CLI (`node doctor.mjs` / `npx dsh-clinic`) के रूप में भी चलता है।
 
+   > **पुराने पैकेज से माइग्रेशन**: यदि प्रोफ़ाइल में अभी भी `@perrylink/dsh-plugin-doctor` है, तो `dsh-clinic` इंस्टॉल करने से पहले `dsh plugin --profile <name> remove @perrylink/dsh-plugin-doctor` चलाएँ। **दोनों एक साथ न इंस्टॉल करें** — दोनों पैकेज एक ही `id: plugin-doctor` पंक्ति जोड़ते हैं, इसलिए `--dump-config` में एक ही id वाली दो पंक्तियाँ दिखेंगी और `plugin_doctor` / `/doctor` दो बार पंजीकृत होंगे। पूरे चरण: [MIGRATION.md](MIGRATION.md)।
+
 2. **माउंट करें** (bundle रूप एक पंक्ति जोड़ता है; किसी कॉन्फ़िगरेशन कुंजी की आवश्यकता नहीं):
 
    ```yaml
