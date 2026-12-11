@@ -23,7 +23,7 @@ jobs:
       - run: |
           echo "npm: $(npm --version)"
           if [ -n "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]; then echo "OIDC request TOKEN: present"; else echo "OIDC request TOKEN: MISSING"; fi
-      - run: npm publish --access public --provenance --loglevel verbose
+      - run: npm publish --access public --provenance
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
