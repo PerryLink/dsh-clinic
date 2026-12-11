@@ -19,8 +19,7 @@ jobs:
         with:
           node-version: 22
       - run: npm test
-      - run: npm install -g npm@^11.5.1
-      - run: npm publish --access public --provenance
+      - run: npx -y npm@11.5.1 publish --access public --provenance
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
