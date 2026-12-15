@@ -16,7 +16,7 @@ DeepSeek Harness प्लगइनों के लिए शून्य-न�
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-clinic?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-clinic)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-clinic/smoke.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-clinic/actions/workflows/smoke.yml)
 [![Node](https://img.shields.io/badge/node-%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#संगतता)
@@ -109,7 +109,7 @@ dsh plugin --profile <name> add dsh-clinic
 इन्हीं जाँचों के दो प्रवेश हैं: CLI (`doctor.mjs`, निकास कोड के साथ) और होस्ट आधा (`plugin_doctor` टूल / `/doctor` कमांड, जो पूरी रिपोर्ट लौटाता है)। चार मूल समूह:
 
 - **R | पैकेज संरचना (R0–R8)** — आधार फ़ील्ड; सक्रियण गेट `dsh.bundle.patch` (क्रिटिकल); क्या `npm pack --dry-run` में एंट्री और patch हैं; `cordis.patch.yml` संरचना; एंट्री के `name`/`apply` निर्यात; rescoped निर्भरता नीति; `engines` संरेखण; prebuild + `files` अनुमति-सूची; पुराने rc peer अवशेष।
-- **K | कॉर्डिस अनुबंध (K1–K16)** — सेवा पहुँच बनाम `inject` घोषणा; `ctx` लाइव-डेटा सीरियलाइज़ेशन की रेखा; `ctx.effect` में न लिपटे टाइमर/लिसनर; फ़ंक्शन वाला Schema; `apply` का रिटर्न आकार (v4 Effect अनुबंध); `inject` सेवा-नाम seam; v3 के विरासत API; Config Standard Schema होना चाहिए; `name==='apply'` विशेष मामला; K15 नेस्टेड activation spec (होस्ट ≥ 0.2.2-rc.3 ने इसे सपाट किया, इसलिए request के अंदर prompt काम करना बंद कर देता है); K16 थिंकिंग मोड में reasoningEffort के बिना temperature/top_p (चुपचाप अनदेखा, INFO)।
+- **K | कॉर्डिस अनुबंध (K1–K16)** — सेवा पहुँच बनाम `inject` घोषणा; `ctx` लाइव-डेटा सीरियलाइज़ेशन की रेखा; `ctx.effect` में न लिपटे टाइमर/लिसनर; Schema कॉल बॉडी के अंदर सीधे फ़ंक्शन मान (स्कैनर केवल `Schema.*(...)` तर्क देखता है; उसी फ़ाइल के असंबंधित arrows अनदेखे रहते हैं); `apply` का रिटर्न आकार (v4 Effect अनुबंध); `inject` सेवा-नाम seam; v3 के विरासत API; Config Standard Schema होना चाहिए; `name==='apply'` विशेष मामला; K15 नेस्टेड activation spec (होस्ट ≥ 0.2.2-rc.3 ने इसे सपाट किया, इसलिए request के अंदर prompt काम करना बंद कर देता है); K16 थिंकिंग मोड में reasoningEffort के बिना temperature/top_p (चुपचाप अनदेखा, INFO)।
 - **D | सैंडबॉक्स स्मोक (D0–D3, D9)** — `npm pack` → `dsh plugin --profile headless add <tarball>` → प्रोफ़ाइल के bundles में पैकेज नाम होने का दावा → `--dump-config` परत-चिह्न → बिना कुंजी वाला headless रन जिसका **exit 1 + `dsh: MISSING_CREDENTIAL`** होना अपेक्षित है (यानी कंपोज़िशन मॉडल अनुरोध तक बूट हुआ) → सैंडबॉक्स सफ़ाई।
 - **CC | डायरेक्टरी सूचियाँ (CC1–CC5)** — प्रमाणन रजिस्ट्री spec v1 का पाँच-आयामी evidence; adp-list yml के फ़ील्ड/एनम/विवरण; dsh-catalog प्रविष्टि बाधाएँ (इंस्टॉल कमांड निषिद्ध, truncation heuristic); omdsh `dshWorkshop` सक्रियण के पाँच मान; dsh-plugin-kit के तीन गेट (license / पाँच-भाषा README / तीन seam भूमिकाएँ)।
 - **X | होस्ट अनुबंध (पूरक evidence)** — peer corridor, `inject` सेवा-सतह, patch पंक्ति का पता लगना; dsh इंस्टॉल पढ़ने योग्य न हो तो यह समूह degrad होता है और कभी पास होने का नाटक नहीं करता।
@@ -121,7 +121,7 @@ dsh plugin --profile <name> add dsh-clinic
 | समूह | जाँचें | मानदंड क्या कवर करते हैं |
 |---|---|---|
 | स्टैटिक · पैकेज संरचना | R0–R8 | आधार फ़ील्ड; **सक्रियण गेट `dsh.bundle.patch` (क्रिटिकल)**; tarball में एंट्री और patch; `cordis.patch.yml` संरचना; एंट्री `name`/`apply` निर्यात; rescoped निर्भरता नीति (सादा `cordis` निषिद्ध); `engines` आधिकारिक लाइन से मिलान; prebuild + `files` अनुमति-सूची; पुराने rc peer अवशेष (2026-09-05 की दोहरी-आधार सीख) |
-| स्टैटिक · कॉर्डिस अनुबंध | K1–K16 | सेवा पहुँच बनाम `inject` घोषणा; `ctx` लाइव-डेटा सीरियलाइज़ेशन की रेखा; `ctx.effect` में न लिपटे टाइमर/लिसनर; फ़ंक्शन वाला Schema; `apply` रिटर्न आकार (v4 Effect अनुबंध); `inject` सेवा-नाम seam; **v3 विरासत API (3.x→4.x हटाई गई सूची)**; Config Standard Schema होना चाहिए; `name==='apply'` विशेष मामला; K15 नेस्टेड activation spec (होस्ट ≥ 0.2.2-rc.3 ने इसे सपाट किया, इसलिए request के अंदर prompt काम करना बंद कर देता है); K16 थिंकिंग मोड में reasoningEffort के बिना temperature/top_p (चुपचाप अनदेखा, INFO) |
+| स्टैटिक · कॉर्डिस अनुबंध | K1–K16 | सेवा पहुँच बनाम `inject` घोषणा; `ctx` लाइव-डेटा सीरियलाइज़ेशन की रेखा; `ctx.effect` में न लिपटे टाइमर/लिसनर; Schema कॉल बॉडी के अंदर सीधे फ़ंक्शन मान (स्कैनर केवल `Schema.*(...)` तर्क देखता है; उसी फ़ाइल के असंबंधित arrows अनदेखे रहते हैं); `apply` रिटर्न आकार (v4 Effect अनुबंध); `inject` सेवा-नाम seam; **v3 विरासत API (3.x→4.x हटाई गई सूची)**; Config Standard Schema होना चाहिए; `name==='apply'` विशेष मामला; K15 नेस्टेड activation spec (होस्ट ≥ 0.2.2-rc.3 ने इसे सपाट किया, इसलिए request के अंदर prompt काम करना बंद कर देता है); K16 थिंकिंग मोड में reasoningEffort के बिना temperature/top_p (चुपचाप अनदेखा, INFO) |
 | डायनामिक · सैंडबॉक्स स्मोक | D0–D3, D9 | `npm pack` → `dsh plugin --profile headless add <tarball>` → `dsh.profile.bundles` में पैकेज नाम होने का दावा → `--dump-config` परत-चिह्न → बिना कुंजी वाला headless रन जिसका **exit 1 + `dsh: MISSING_CREDENTIAL`** होना अपेक्षित है (NO_ADAPTER / ERR_MODULE_NOT_FOUND / SyntaxError / TypeError शामिल नहीं) → सैंडबॉक्स सफ़ाई |
 | इकोसिस्टम · डायरेक्टरी सूचियाँ | CC1–CC5 | प्रमाणन रजिस्ट्री spec v1 का पाँच-आयामी evidence; adp-list yml फ़ील्ड/एनम/विवरण; dsh-catalog बाधाएँ (इंस्टॉल कमांड निषिद्ध, truncation heuristic); omdsh `dshWorkshop` सक्रियण के पाँच मान; dsh-plugin-kit के तीन गेट (license / पाँच-भाषा README / तीन seam भूमिकाएँ, kit की आधिकारिक CLI को प्राथमिकता) |
 
@@ -355,7 +355,7 @@ node doctor.mjs --purge <quarantine-dir>        # इस टूल द्वा�
 
 ## ज्ञात सीमाएँ
 
-- K समूह **heuristic स्टैटिक स्कैन** है: K1/K3/K4 जटिल wrappers चूक जाते हैं और झूठे अलार्म भी दे सकते हैं — warn-स्तर का हर निष्कर्ष मानवीय नज़र माँगता है और किसी प्लगइन को अपने आप दोषी नहीं ठहराता।
+- K समूह **heuristic स्टैटिक स्कैन** है: K1/K3 जटिल wrappers चूक सकते हैं और झूठे अलार्म दे सकते हैं, और K4 केवल शाब्दिक `Schema.*(...)` कॉल बॉडी स्कैन करता है (गतिशील रूप से बने schemas छूट सकते हैं) — warn-स्तर का हर निष्कर्ष मानवीय नज़र माँगता है और किसी प्लगइन को अपने आप दोषी नहीं ठहराता।
 - D3 केवल यह साबित करता है कि «कंपोज़िशन मॉडल अनुरोध तक बूट होता है»; यह **नहीं** साबित करता कि टूल schema मान्य हैं या बिज़नेस लॉजिक सही है (उसके लिए कुंजी वाला e2e रन या mock LLM चाहिए)।
 - pnpm `ignored-builds` पर्यावरण-विधि की समस्या है: जब D1 इसे भेटता है, जाँच warn में degrad होती है और `compat.yml` की `allowBuilds` विधि छापती है, जो प्रमाणन spec v1 की environment-blocked पंक्ति से मेल खाती है, और इसे कभी प्लगइन दोष नहीं गिना जाता।
 - npm लाइन के होस्ट (0.1.2-rc.1) के packument में engines/peerDependencies प्रवर्तन नहीं है, इसलिए वहाँ R6 केवल सलाहकारी है।
@@ -366,7 +366,7 @@ node doctor.mjs --purge <quarantine-dir>        # इस टूल द्वा�
 
 | सतह | स्थिति |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.2-rc.4` (आधार-रेखा 2026-11-18 को अपडेट; डिज़ाइन से शून्य-निर्भरता और होस्ट-अज्ञेय: `package.json` कोई `@deepseek-ai/dsh-*` निर्भरता या peer रेंज घोषित नहीं करता, इसलिए इस रेपो की `R5`/`R8` जानबूझकर skip हैं, पास नहीं — देखें `SELF-CHECK.md`; उस लाइन का रिकॉर्ड `CHANGELOG.md` §0.4.6 «host pins move to `0.2.1-alpha.1`» में है, और D समूह का सैंडबॉक्स स्मोक अपना होस्ट `--dsh` से लेता है, डिफ़ॉल्ट peer न्यूनतम `0.1.2-rc.1`) |
+| Harness | DeepSeek Harness `engines.dsh` = `>=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0` (अंतिम दर्ज होस्ट सत्यापन `dsh-v0.2.3-alpha.1`, 2026-11-22; डिज़ाइन से शून्य-निर्भरता और होस्ट-अज्ञेय: `package.json` कोई `@deepseek-ai/dsh-*` निर्भरता या peer रेंज घोषित नहीं करता, इसलिए इस रेपो की `R5`/`R8` जानबूझकर skip हैं, पास नहीं — देखें `SELF-CHECK.md`; उस लाइन का रिकॉर्ड `CHANGELOG.md` §0.4.6 «host pins move to `0.2.1-alpha.1`» में है, और D समूह का सैंडबॉक्स स्मोक अपना होस्ट `--dsh` से लेता है, डिफ़ॉल्ट peer न्यूनतम `0.1.2-rc.1`) |
 | Node | `>=24.9.0` |
 
 ## इकोसिस्टम और गुणवत्ता

@@ -16,7 +16,7 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-clinic?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-clinic)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-clinic/smoke.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-clinic/actions/workflows/smoke.yml)
 [![Node](https://img.shields.io/badge/node-%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#兼容性)
@@ -109,7 +109,7 @@ dsh plugin --profile <name> add dsh-clinic
 同一套检查有两种入口：CLI（`doctor.mjs`，有退出码）与宿主半区（`plugin_doctor` 工具 / `/doctor` 命令，返回完整报告）。四个核心分组：
 
 - **R｜包结构（R0–R8）** —— 基础字段；激活门 `dsh.bundle.patch`（关键）；`npm pack --dry-run` 的 tarball 是否含入口与 patch；`cordis.patch.yml` 结构；入口 `name`/`apply` 导出；rescope 依赖口径；`engines` 对齐；prebuild + `files` 白名单；旧 rc peer 残留。
-- **K｜cordis 契约（K1–K16）** —— 服务访问 vs `inject` 声明；`ctx` 活数据序列化红线；定时器/监听器未包 `ctx.effect`；Schema 含函数；`apply` 返回形状（v4 Effect 契约）；`inject` 服务名 seam；v3 遗留 API；Config 必须是 Standard Schema；`name==='apply'` 特例；K15 嵌套 activation spec（宿主 ≥ 0.2.2-rc.3 已扁平化，request 内的 prompt 会失效）；K16 思考模式下只设 temperature/top_p 而不设 reasoningEffort（参数被静默忽略，INFO 级）。
+- **K｜cordis 契约（K1–K16）** —— 服务访问 vs `inject` 声明；`ctx` 活数据序列化红线；定时器/监听器未包 `ctx.effect`；Schema 调用体内直接写函数值（只扫 `Schema.*(...)` 参数，同文件无关箭头忽略）；`apply` 返回形状（v4 Effect 契约）；`inject` 服务名 seam；v3 遗留 API；Config 必须是 Standard Schema；`name==='apply'` 特例；K15 嵌套 activation spec（宿主 ≥ 0.2.2-rc.3 已扁平化，request 内的 prompt 会失效）；K16 思考模式下只设 temperature/top_p 而不设 reasoningEffort（参数被静默忽略，INFO 级）。
 - **D｜沙箱冒烟（D0–D3、D9）** —— `npm pack` → `dsh plugin --profile headless add <tarball>` → 断言 profile 的 bundles 含包名 → `--dump-config` 层标记 → 无钥 headless 运行期望 **exit 1 + `dsh: MISSING_CREDENTIAL`**（=组合 boot 到模型请求阶段）→ 沙箱清理。
 - **CC｜集合站清单（CC1–CC5）** —— 认证注册表 spec v1 的五维 evidence；adp-list yml 字段/枚举/描述；dsh-catalog 目录条目约束（禁安装命令、截断启发式）；omdsh `dshWorkshop` 激活五值；dsh-plugin-kit 三门（license / 五语 README / seam 三角色）。
 - **X｜宿主契约（补充证据）** —— peer 走廊、`inject` 服务面、patch 行可定位性；读不到 dsh 安装时该组降级，不冒充通过。
@@ -121,7 +121,7 @@ dsh plugin --profile <name> add dsh-clinic
 | 分组 | 项 | 判据要点 |
 |---|---|---|
 | 静态·包结构 | R0–R8 | 基础字段；**激活门 `dsh.bundle.patch`（关键）**；tarball 含入口与 patch；`cordis.patch.yml` 结构；入口 `name`/`apply` 导出；rescope 依赖口径（禁裸 `cordis`）；`engines` 对齐官方线；预构建 + `files` 白名单；peer 旧 rc 残留（2026-09-05 双基线教训） |
-| 静态·cordis 契约 | K1–K16 | 服务访问 vs `inject` 声明；`ctx` 活数据序列化红线；定时器/监听器未包 `ctx.effect`；Schema 含函数；`apply` 返回形状（v4 Effect 契约）；`inject` 服务名 seam；**v3 遗留 API（3.x→4.x 已删除清单）**；Config 必须是 Standard Schema；`name==='apply'` 特例；K15 嵌套 activation spec（宿主 ≥ 0.2.2-rc.3 已扁平化，request 内的 prompt 会失效）；K16 思考模式下只设 temperature/top_p 而不设 reasoningEffort（参数被静默忽略，INFO 级） |
+| 静态·cordis 契约 | K1–K16 | 服务访问 vs `inject` 声明；`ctx` 活数据序列化红线；定时器/监听器未包 `ctx.effect`；Schema 调用体内直接写函数值（只扫 `Schema.*(...)` 参数，同文件无关箭头忽略）；`apply` 返回形状（v4 Effect 契约）；`inject` 服务名 seam；**v3 遗留 API（3.x→4.x 已删除清单）**；Config 必须是 Standard Schema；`name==='apply'` 特例；K15 嵌套 activation spec（宿主 ≥ 0.2.2-rc.3 已扁平化，request 内的 prompt 会失效）；K16 思考模式下只设 temperature/top_p 而不设 reasoningEffort（参数被静默忽略，INFO 级） |
 | 动态·沙箱冒烟 | D0–D3、D9 | `npm pack` → `dsh plugin --profile headless add <tarball>` → 断言 `dsh.profile.bundles` 含包名 → `--dump-config` 层标记 → keyless headless 运行期望 **exit 1 + `dsh: MISSING_CREDENTIAL`**（排除 NO_ADAPTER / ERR_MODULE_NOT_FOUND / SyntaxError / TypeError）→ 沙箱清理 |
 | 生态·集合站清单 | CC1–CC5 | 认证注册表 spec v1 五维 evidence；adp-list yml 字段/枚举/描述；dsh-catalog 目录条目约束（禁安装命令、截断启发式）；omdsh `dshWorkshop` activation 5 值；dsh-plugin-kit 三门（license / 五语 README / seam 三角色，优先调用 kit 官方 CLI） |
 
@@ -355,7 +355,7 @@ node doctor.mjs --purge <隔离目录>              # 清理本工具产生的�
 
 ## 已知限制
 
-- K 组为**启发式静态扫描**：K1/K3/K4 会漏掉复杂包装，也可能误报——warn 级均需人工复核，不自动判死。
+- K 组为**启发式静态扫描**：K1/K3 会漏掉复杂包装也可能误报；K4 只扫描字面量 `Schema.*(...)` 调用体（动态拼接的 schema 可能漏报）——warn 级均需人工复核，不自动判死。
 - D3 只证明“组合可 boot 到模型请求”，**不证明工具 schema 合法或业务逻辑正确**（需带钥 e2e 或 mock LLM 补充）。
 - pnpm `ignored-builds` 属环境配方问题：D1 命中时降级为 warn 并给出 `compat.yml` 的 `allowBuilds` 配方提示，与认证 spec v1 的 environment-blocked 口径一致，不计为插件缺陷。
 - npm 线宿主（0.1.2-rc.1）的 packument 没有 engines/peerDependencies 强制，R6 在该线只是建议门。
@@ -366,7 +366,7 @@ node doctor.mjs --purge <隔离目录>              # 清理本工具产生的�
 
 | 维度 | 状态 |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.2-rc.4`（2026-11-18 更新基线；零依赖且刻意与宿主版本解耦：`package.json` 未声明任何 `@deepseek-ai/dsh-*` 依赖、也没有 peer 区间，因此本仓的 `R5`/`R8` 是刻意 skip 而非 pass——见 `SELF-CHECK.md`；该线的记录在 `CHANGELOG.md` §0.4.6“host pins move to `0.2.1-alpha.1`”；D 组沙箱冒烟的宿主由 `--dsh` 指定，默认 peer 下限 `0.1.2-rc.1`） |
+| Harness | DeepSeek Harness `engines.dsh` = `>=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`（最近一次记录的主机核验 `dsh-v0.2.3-alpha.1`，2026-11-22；零依赖且刻意与宿主版本解耦：`package.json` 未声明任何 `@deepseek-ai/dsh-*` 依赖、也没有 peer 区间，因此本仓的 `R5`/`R8` 是刻意 skip 而非 pass——见 `SELF-CHECK.md`；该线的记录在 `CHANGELOG.md` §0.4.6“host pins move to `0.2.1-alpha.1`”；D 组沙箱冒烟的宿主由 `--dsh` 指定，默认 peer 下限 `0.1.2-rc.1`） |
 | Node | `>=24.9.0` |
 
 ## 生态与质量

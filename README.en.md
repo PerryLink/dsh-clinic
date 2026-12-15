@@ -16,7 +16,7 @@ Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-clinic?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-clinic)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-clinic/smoke.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-clinic/actions/workflows/smoke.yml)
 [![Node](https://img.shields.io/badge/node-%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#compatibility)
@@ -107,7 +107,7 @@ Expected output (the CLI reports in Chinese):
 The same checks have two entry points: the CLI (`doctor.mjs`, with exit codes) and the host half (`plugin_doctor` tool / `/doctor` command, returning the full report). Four core groups:
 
 - **R | package structure (R0–R8)** — base fields; the activation gate `dsh.bundle.patch` (critical); whether `npm pack --dry-run` carries the entry and the patch; `cordis.patch.yml` structure; entry `name`/`apply` exports; rescoped dependency policy; `engines` alignment; prebuild + `files` allowlist; leftover old-rc peers.
-- **K | cordis contracts (K1–K16)** — service access vs `inject` declaration; the `ctx` live-data serialization red line; timers/listeners not wrapped in `ctx.effect`; Schema containing a function; `apply` return shape (the v4 Effect contract); `inject` service-name seam; v3 legacy APIs; Config must be a Standard Schema; the `name==='apply'` special case; K15 nested activation spec (host ≥ 0.2.2-rc.3 flattened it, so a prompt inside request stops working); K16 temperature/top_p without reasoningEffort under thinking mode (silently ignored, INFO).
+- **K | cordis contracts (K1–K16)** — service access vs `inject` declaration; the `ctx` live-data serialization red line; timers/listeners not wrapped in `ctx.effect`; a function value directly inside a `Schema.*(...)` call body (only schema arguments are scanned; unrelated arrows in the same file are ignored); `apply` return shape (the v4 Effect contract); `inject` service-name seam; v3 legacy APIs; Config must be a Standard Schema; the `name==='apply'` special case; K15 nested activation spec (host ≥ 0.2.2-rc.3 flattened it, so a prompt inside request stops working); K16 temperature/top_p without reasoningEffort under thinking mode (silently ignored, INFO).
 - **D | sandbox smoke (D0–D3, D9)** — `npm pack` → `dsh plugin --profile headless add <tarball>` → assert the profile's bundles contain the package name → `--dump-config` layer marker → keyless headless run expected to **exit 1 + `dsh: MISSING_CREDENTIAL`** (the composition booted as far as a model request) → sandbox cleanup.
 - **CC | directory listings (CC1–CC5)** — the certification registry spec v1 five-dimension evidence; adp-list yml fields/enums/descriptions; dsh-catalog entry constraints (install commands forbidden, truncation heuristics); the omdsh `dshWorkshop` activation five values; the dsh-plugin-kit three gates (license / five-language README / the three seam roles).
 - **X | host contracts (supplementary evidence)** — peer corridor, `inject` service surface, patch-row locatability; degrades when no dsh install can be read and never pretends to pass.
@@ -119,7 +119,7 @@ The same checks have two entry points: the CLI (`doctor.mjs`, with exit codes) a
 | Group | Checks | What the criteria cover |
 |---|---|---|
 | static · package structure | R0–R8 | base fields; **the activation gate `dsh.bundle.patch` (critical)**; tarball contains the entry and the patch; `cordis.patch.yml` structure; entry `name`/`apply` exports; rescoped dependency policy (bare `cordis` forbidden); `engines` aligned to the official line; prebuild + `files` allowlist; leftover old-rc peers (the 2026-09-05 dual-baseline lesson) |
-| static · Cordis contract | K1–K16 | service access vs `inject` declaration; the `ctx` live-data serialization red line; timers/listeners not wrapped in `ctx.effect`; Schema containing a function; `apply` return shape (the v4 Effect contract); `inject` service-name seam; **v3 legacy APIs (the 3.x→4.x removal list)**; Config must be a Standard Schema; the `name==='apply'` special case; K15 nested activation spec (host ≥ 0.2.2-rc.3 flattened it, so a prompt inside request stops working); K16 temperature/top_p without reasoningEffort under thinking mode (silently ignored, INFO) |
+| static · Cordis contract | K1–K16 | service access vs `inject` declaration; the `ctx` live-data serialization red line; timers/listeners not wrapped in `ctx.effect`; a function value directly inside a `Schema.*(...)` call body (only schema arguments are scanned; unrelated arrows in the same file are ignored); `apply` return shape (the v4 Effect contract); `inject` service-name seam; **v3 legacy APIs (the 3.x→4.x removal list)**; Config must be a Standard Schema; the `name==='apply'` special case; K15 nested activation spec (host ≥ 0.2.2-rc.3 flattened it, so a prompt inside request stops working); K16 temperature/top_p without reasoningEffort under thinking mode (silently ignored, INFO) |
 | dynamic · sandbox smoke | D0–D3, D9 | `npm pack` → `dsh plugin --profile headless add <tarball>` → assert `dsh.profile.bundles` contains the package name → `--dump-config` layer marker → keyless headless run expected to **exit 1 + `dsh: MISSING_CREDENTIAL`** (NO_ADAPTER / ERR_MODULE_NOT_FOUND / SyntaxError / TypeError excluded) → sandbox cleanup |
 | ecosystem · directory listings | CC1–CC5 | the certification registry spec v1 five-dimension evidence; adp-list yml fields/enums/descriptions; dsh-catalog entry constraints (install commands forbidden, truncation heuristics); the omdsh `dshWorkshop` activation five values; the dsh-plugin-kit three gates (license / five-language README / the three seam roles, preferring the kit's official CLI) |
 
@@ -357,7 +357,7 @@ Because that is a different project. This repository was renamed from `@perrylin
 
 ## Known limitations
 
-- The K group is a **heuristic static scan**: K1/K3/K4 miss complex wrappers and can also raise false alarms — every warn-level finding needs a human look and never condemns a plugin automatically.
+- The K group is a **heuristic static scan**: K1/K3 can miss complex wrappers and raise false alarms, and K4 only scans literal `Schema.*(...)` call bodies (dynamically built schemas can be missed) — every warn-level finding needs a human look and never condemns a plugin automatically.
 - D3 only proves that "the composition boots as far as a model request"; it **does not prove the tool schemas are valid or the business logic correct** (that needs a keyed e2e run or a mock LLM).
 - A pnpm `ignored-builds` block is an environment-recipe problem: when D1 hits it, the check degrades to warn and prints the `compat.yml` `allowBuilds` recipe, matching the certification spec v1's environment-blocked line, and it never counts as a plugin defect.
 - npm-line hosts (0.1.2-rc.1) have no engines/peerDependencies enforcement in their packument, so R6 is advisory there.
@@ -368,7 +368,7 @@ Because that is a different project. This repository was renamed from `@perrylin
 
 | Surface | Status |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.2-rc.4` (baseline updated 2026-11-18; zero-dependency and host-agnostic by design: `package.json` declares no `@deepseek-ai/dsh-*` dependency and no peer range at all, so this repository's `R5`/`R8` skip deliberately instead of passing — see `SELF-CHECK.md`; the line is recorded in `CHANGELOG.md` §0.4.6, "host pins move to `0.2.1-alpha.1`", and the D-group sandbox smoke takes its host from `--dsh`, default the peer floor `0.1.2-rc.1`) |
+| Harness | DeepSeek Harness `engines.dsh` = `>=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0` (last recorded host verification `dsh-v0.2.3-alpha.1`, 2026-11-22; zero-dependency and host-agnostic by design: `package.json` declares no `@deepseek-ai/dsh-*` dependency and no peer range at all, so this repository's `R5`/`R8` skip deliberately instead of passing — see `SELF-CHECK.md`; the line is recorded in `CHANGELOG.md` §0.4.6, "host pins move to `0.2.1-alpha.1`", and the D-group sandbox smoke takes its host from `--dsh`, default the peer floor `0.1.2-rc.1`) |
 | Node | `>=24.9.0` |
 
 ## Ecosystem & quality

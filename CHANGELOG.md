@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.8.4] - 2026-12-15
+
+### Fixed
+
+- Audit follow-ups: K4 now reports only function values inside `Schema.*(...)` call bodies with file/line context (less false-positive noise), test fixtures and CLI checks are hardened, and compatibility documentation is aligned with the DSH 0.3.x line.
+
 ## [0.8.3] - 2026-12-09
 
 ### Changed
