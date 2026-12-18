@@ -11,7 +11,7 @@
 
 A zero-dependency "integrity + runtime health" checker for DeepSeek Harness plugins: the two static layers run offline, the dynamic smoke boots a composition in a throwaway sandbox, and the verdict is readable from the exit code.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
@@ -368,7 +368,7 @@ Because that is a different project. This repository was renamed from `@perrylin
 
 | Surface | Status |
 |---|---|
-| Harness | DeepSeek Harness `engines.dsh` = `>=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0` (last recorded host verification `dsh-v0.2.3-alpha.1`, 2026-11-22; zero-dependency and host-agnostic by design: `package.json` declares no `@deepseek-ai/dsh-*` dependency and no peer range at all, so this repository's `R5`/`R8` skip deliberately instead of passing — see `SELF-CHECK.md`; the line is recorded in `CHANGELOG.md` §0.4.6, "host pins move to `0.2.1-alpha.1`", and the D-group sandbox smoke takes its host from `--dsh`, default the peer floor `0.1.2-rc.1`) |
+| Harness | DeepSeek Harness `engines.dsh` = `>=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0` (last recorded host verification `dsh-v0.3.0-rc.4`, 2026-12-18; scope: R/K/CLI static checks, corridor/selftest/degrade-visibility/compat/spec-drift/spec-drift-meta suites, and an X-group dynamic probe against the `dsh-v0.3.0-rc.4` install; the previous `dsh-v0.2.3-alpha.1` (2026-11-22) record stays as history. The host-surface snapshot `lib/host-surface.data.mjs` remains on the `0.2.2-alpha.3` baseline, so this release does not claim 0.3.x host-surface snapshot coverage (its refresh is a pending C-tier item); zero-dependency and host-agnostic by design: `package.json` declares no `@deepseek-ai/dsh-*` dependency and no peer range at all, so this repository's `R5`/`R8` skip deliberately instead of passing — see `SELF-CHECK.md`; the line is recorded in `CHANGELOG.md` §0.4.6, "host pins move to `0.2.1-alpha.1`", and the D-group sandbox smoke takes its host from `--dsh`, default the peer floor `0.1.2-rc.1`) |
 | Node | `>=24.9.0` |
 
 ## Ecosystem & quality

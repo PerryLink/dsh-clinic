@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [0.8.5] - 2026-12-18
+
+### Changed
+
+- Compatibility documentation: refreshed the five README verification stamps and Harness rows to DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18), with the scope stated explicitly — R/K/CLI static checks, corridor/selftest/degrade-visibility/compat/spec-drift/spec-drift-meta suites, and an X-group dynamic probe against a `dsh-v0.3.0-rc.4` install (X1 used the host-native compatibility evaluator; X4 still read the packaged `0.2.2-alpha.3` service snapshot). The previous `dsh-v0.2.3-alpha.1` (2026-11-22) record is kept as history.
+- **Host-surface snapshot status:** `lib/host-surface.data.mjs` remains on the `0.2.2-alpha.3` baseline and `lib/host-lines.mjs` keeps its 33-version published set. This release explicitly does **not** claim 0.3.x host-surface snapshot coverage; the generator/truth-source refresh (the catalog moved to `dsh-cordis-host-runner/lib/types/api-catalog.js`, and naive regeneration drops 34 client runtime services) is a pending C-tier item tracked in the batch evidence.
+- Package version bumped to 0.8.5; no runtime code, data, or gate-contract changes.
+
 ## [0.8.4] - 2026-12-15
 
 ### Fixed

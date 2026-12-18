@@ -11,7 +11,7 @@
 
 Un comprobador «integridad + salud en tiempo de ejecución» sin dependencias para plugins de DeepSeek Harness: las dos capas estáticas corren sin red, el smoke dinámico arranca una composición en un sandbox desechable y el veredicto se lee en el código de salida.
 
-Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalación](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
@@ -366,7 +366,7 @@ Porque es otro proyecto. Este repositorio pasó de `@perrylink/dsh-plugin-doctor
 
 | Superficie | Estado |
 |---|---|
-| Harness | DeepSeek Harness `engines.dsh` = `>=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0` (última verificación registrada del host `dsh-v0.2.3-alpha.1`, 2026-11-22; sin dependencias y ágil respecto al host por diseño: `package.json` no declara ninguna dependencia `@deepseek-ai/dsh-*` ni rango de peers, así que las comprobaciones `R5`/`R8` de este repositorio se omiten a propósito en vez de pasar — véase `SELF-CHECK.md`; el registro de esta línea está en `CHANGELOG.md` §0.4.6, «host pins move to `0.2.1-alpha.1`», y el smoke de sandbox del grupo D toma su host de `--dsh`, por defecto el suelo de peers `0.1.2-rc.1`) |
+| Harness | DeepSeek Harness `engines.dsh` = `>=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0` (última verificación registrada del host `dsh-v0.3.0-rc.4`, 2026-12-18; alcance: comprobaciones estáticas R/K/CLI, suites corridor/selftest/degrade-visibility/compat/spec-drift/spec-drift-meta y una sonda dinámica del grupo X contra la instalación `dsh-v0.3.0-rc.4`; el registro anterior `dsh-v0.2.3-alpha.1` (2026-11-22) se conserva como histórico. La instantánea de superficie del host `lib/host-surface.data.mjs` sigue en la base `0.2.2-alpha.3`, así que esta versión no afirma cobertura de instantánea de superficie 0.3.x (su actualización es un elemento C-tier pendiente); sin dependencias y ágil respecto al host por diseño: `package.json` no declara ninguna dependencia `@deepseek-ai/dsh-*` ni rango de peers, así que las comprobaciones `R5`/`R8` de este repositorio se omiten a propósito en vez de pasar — véase `SELF-CHECK.md`; el registro de esta línea está en `CHANGELOG.md` §0.4.6, «host pins move to `0.2.1-alpha.1`», y el smoke de sandbox del grupo D toma su host de `--dsh`, por defecto el suelo de peers `0.1.2-rc.1`) |
 | Node | `>=24.9.0` |
 
 ## Ecosistema y calidad

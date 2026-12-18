@@ -11,7 +11,7 @@
 
 面向 DeepSeek Harness 插件的零依赖「完整性 + 运行健康」检测器：静态两层可离线跑，动态冒烟在一次性沙箱里启动组合，结论落在退出码上。
 
-最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.1`（2026-11-22）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
@@ -366,7 +366,7 @@ node doctor.mjs --purge <隔离目录>              # 清理本工具产生的�
 
 | 维度 | 状态 |
 |---|---|
-| Harness | DeepSeek Harness `engines.dsh` = `>=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`（最近一次记录的主机核验 `dsh-v0.2.3-alpha.1`，2026-11-22；零依赖且刻意与宿主版本解耦：`package.json` 未声明任何 `@deepseek-ai/dsh-*` 依赖、也没有 peer 区间，因此本仓的 `R5`/`R8` 是刻意 skip 而非 pass——见 `SELF-CHECK.md`；该线的记录在 `CHANGELOG.md` §0.4.6“host pins move to `0.2.1-alpha.1`”；D 组沙箱冒烟的宿主由 `--dsh` 指定，默认 peer 下限 `0.1.2-rc.1`） |
+| Harness | DeepSeek Harness `engines.dsh` = `>=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`（最近一次记录的主机核验 `dsh-v0.3.0-rc.4`，2026-12-18；范围：R/K/CLI 静态检查、corridor/selftest/degrade-visibility/compat/spec-drift/spec-drift-meta 套件，以及对 `dsh-v0.3.0-rc.4` 安装的 X 组动态面探测；上一记录 `dsh-v0.2.3-alpha.1`（2026-11-22）保留为历史。宿主服务面快照 `lib/host-surface.data.mjs` 仍以 `0.2.2-alpha.3` 为基线，本版不声称 0.3.x 宿主面快照覆盖，其刷新属待批 C 档；零依赖且刻意与宿主版本解耦：`package.json` 未声明任何 `@deepseek-ai/dsh-*` 依赖、也没有 peer 区间，因此本仓的 `R5`/`R8` 是刻意 skip 而非 pass——见 `SELF-CHECK.md`；该线的记录在 `CHANGELOG.md` §0.4.6“host pins move to `0.2.1-alpha.1`”；D 组沙箱冒烟的宿主由 `--dsh` 指定，默认 peer 下限 `0.1.2-rc.1`） |
 | Node | `>=24.9.0` |
 
 ## 生态与质量
