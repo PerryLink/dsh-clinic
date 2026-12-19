@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.8.6] - 2026-12-19
+
+- **Trusted Publishing verification release**: 本版仅版本号/文档更新，无代码或依赖变更；用于验证 npm Trusted Publisher（OIDC）配置生效并生成 provenance。
+
 ## [0.8.5] - 2026-12-18
 
 ### Changed
