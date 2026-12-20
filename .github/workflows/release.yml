@@ -23,7 +23,17 @@ jobs:
       - run: |
           echo "npm: $(npm --version)"
           if [ -n "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]; then echo "OIDC request TOKEN: present"; else echo "OIDC request TOKEN: MISSING"; fi
-      - run: npm publish --access public --provenance
+      - name: Publish with OIDC trusted publishing
+        id: publish-oidc
+        run: npm publish --access public --provenance
+      - name: Publish fallback with NPM_TOKEN
+        if: steps.publish-oidc.outcome == 'failure'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
+        run: |
+          printf '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}\n' > "$RUNNER_TEMP/npmrc"
+          NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/npmrc" npm publish --access public --provenance
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
