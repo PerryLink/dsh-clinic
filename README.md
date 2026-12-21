@@ -7,6 +7,8 @@
 
 # dsh-clinic
 
+> **工具链收敛提示**：本工具能力已并入统一开发 CLI **`dsh-dev`**（`PerryLink/dsh-dev`）。新项目推荐直接使用 `npx dsh-dev clinic`；本仓库保留为历史兼容入口（不执行 `npm unpublish`）。
+
 **一次运行验收一个 DSH 插件——从包结构、cordis 契约到沙箱启动与目录清单。**
 
 面向 DeepSeek Harness 插件的零依赖「完整性 + 运行健康」检测器：静态两层可离线跑，动态冒烟在一次性沙箱里启动组合，结论落在退出码上。
