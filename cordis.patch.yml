@@ -4,5 +4,5 @@
 # profile's node_modules; an id-targeted override replaces the whole config
 # row — restate every key when overriding.
 - insert:
-    - id: plugin-doctor
+    - id: perrylink-plugin-doctor
       name: 'dsh-clinic'

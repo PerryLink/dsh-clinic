@@ -49,8 +49,8 @@
     "MIGRATION.md"
   ],
   "engines": {
-    "node": ">=24.9.0",
-    "dsh": ">=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0"
+    "node": ">=24.9.0 <25",
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
   },
   "keywords": [
     "dsh",
@@ -92,6 +92,7 @@
     "badge": "node scripts/badge.mjs"
   },
   "dsh": {
+    "manifestVersion": 1,
     "bundle": {
       "patch": "./cordis.patch.yml"
     },
