@@ -45,6 +45,7 @@
     "GOVERNANCE.md",
     "CITATION.cff",
     "NOTICE",
+    "docs/*.md",
     "docs/assets/*",
     "MIGRATION.md"
   ],
@@ -57,17 +58,11 @@
     "dsh-plugin",
     "deepseek-harness",
     "cordis",
-    "plugin",
     "doctor",
     "lint",
     "verification",
-    "plugin-development",
-    "quality",
-    "插件",
-    "核验",
-    "质量",
-    "工具",
-    "smoke-test"
+    "smoke-test",
+    "插件核验"
   ],
   "license": "Apache-2.0",
   "repository": {
