@@ -65,13 +65,14 @@ const USAGE = `dsh-plugin-doctor ${VERSION} —— dsh 插件完整性 + 运行�
   -v, --version     显示版本
 
 X 组的数据来源（全部离线可读，不需要 harness checkout、不需要联网）:
-  · <dsh>/node_modules/@deepseek-ai/dsh-tool-cordis/lib/types/api-catalog.js —— 官方生成物，
-    导出 91 个 harness 服务 / 81 个事件 / 992 个类型声明
-  · <dsh>/node_modules/@deepseek-ai/dsh-base/cordis.patch.yml —— 宿主自带行 id（当前 94 个）
+  · <dsh>/node_modules/@deepseek-ai/dsh-cordis-host-runner/lib/types/api-catalog.js（0.4+；
+    旧宿主为 dsh-tool-cordis 同名路径）—— 官方生成物，导出 harness 服务 / 事件 / 类型声明
+  · <dsh>/node_modules/@deepseek-ai/dsh-base/cordis.patch.yml —— 宿主自带行 id（随宿主版本变化）
   · <dsh>/node_modules/@deepseek-ai/dsh-app-boot —— **X1 直接调用宿主自己的
     evaluatePluginCompatibility**，结论与宿主逐字节同源，不存在"自研 semver 算错"的可能
   读不到安装时回落到随包发布的快照（lib/host-surface.data.mjs，带基线版本戳）并如实标注来源。
-  刷新快照: npm run test:host-surface -- --write   （只比较: npm run test:host-surface）
+  刷新快照: node scripts/refresh-host-surface.mjs --dsh <dsh 安装目录>
+  只比较: npm run test:host-surface（需设置 DSH_INSTALL_DIR 或能定位到安装）
 
 退出码:
   0 = 无 fail/error（可含 warn/skip）

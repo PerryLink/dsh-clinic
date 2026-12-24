@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Regenerate `lib/host-surface.data.mjs` against DeepSeek Harness `0.4.0-alpha.1` (dsh-base `0.4.0-alpha.1`): 140 catalog services, 200 runtime services, 113 events, 108 built-in rows. The generator and live reader now resolve the catalog from `dsh-cordis-host-runner/lib/types/api-catalog.js` (falling back to the old `dsh-tool-cordis` path) and scan both nested and hoisted `@deepseek-ai` scopes, following pnpm symlinks. Verified: `host-surface --check` passes; `npm test` passes.
+
 ## [0.8.12] - 2026-12-23
 
 - Maintenance release: sync the latest repository state, metadata and documentation.

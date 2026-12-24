@@ -10,13 +10,15 @@
 // 对错误的插件放行。本脚本把手抄改成"从宿主可执行真相源生成 + 带基线版本戳"。
 //
 // 真相源（全部离线、都在 npm 包里，不需要 harness checkout、不需要联网）：
-//   1. <dsh>/node_modules/@deepseek-ai/dsh-tool-cordis/lib/types/api-catalog.js
-//      —— 官方生成物，导出 SERVICE_API(91) / EVENT_API(81) / TYPE_API(992) /
-//         INHERITED_CTX_API(9)。文件头自述：
+//   1. <dsh>/node_modules/@deepseek-ai/dsh-cordis-host-runner/lib/types/api-catalog.js
+//      （0.4 起；旧安装仍在 dsh-tool-cordis/lib/types/api-catalog.js。二者都按 Node
+//      解析顺序在嵌套或提升到 dsh 同级的 @deepseek-ai 作用域里查找）
+//      —— 官方生成物，导出 SERVICE_API / EVENT_API / TYPE_API / INHERITED_CTX_API。
+//         文件头自述：
 //         "Produced by the same AST walk as docs/cordis-catalog, so this data and
 //          the rendered docs cannot diverge."
-//   2. <dsh>/node_modules/@deepseek-ai/dsh-base/cordis.patch.yml —— 宿主自带行 id 全集
-//   3. <dsh>/node_modules/@deepseek-ai/dsh-base/package.json —— 基线版本
+//   2. .../dsh-base/cordis.patch.yml —— 宿主自带行 id 全集（同样支持嵌套/提升解析）
+//   3. .../dsh-base/package.json —— 基线版本
 //   4. <dsh>/package.json —— 可被宿主 preflight 评估的 peer 名白名单
 //      （= 安装的直接 dependencies ∪ devDependencies；**用这个，不要用 isPlugin 的
 //       物理目录列表**，二者含义不同，见 A2 报告：物理目录 289 含 29 个不在运行时闭包内的 devDeps）
@@ -25,7 +27,7 @@
 //   node scripts/refresh-host-surface.mjs [--dsh <dsh 包目录>] [--out <文件>] [--check]
 //   --check  只比较，不写盘；有差异则退出码 1（供 CI 新鲜度门禁使用）
 
-import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, realpathSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -37,10 +39,34 @@ function walkJs(dir, out = [], depth = 0) {
   for (const e of entries) {
     if (e.name === 'node_modules') continue
     const p = path.join(dir, e.name)
-    if (e.isDirectory()) walkJs(p, out, depth + 1)
+    let st
+    try { st = statSync(p) } catch { continue }
+    if (st.isDirectory()) walkJs(p, out, depth + 1)
     else if (e.name.endsWith('.js')) out.push(p)
   }
   return out
+}
+
+/** Resolve packages from the nested scope and the hoisted sibling scope (pnpm). */
+function packageScopes(dsh) {
+  const scopes = []
+  const nested = path.join(dsh, 'node_modules', '@deepseek-ai')
+  if (existsSync(nested)) scopes.push(nested)
+  const sibling = path.dirname(dsh)
+  if (path.basename(sibling) === '@deepseek-ai' && existsSync(sibling)) scopes.push(sibling)
+  return [...new Set(scopes)]
+}
+
+function findPackage(scopes, name) {
+  for (const scope of scopes) {
+    const dir = path.join(scope, name)
+    if (existsSync(path.join(dir, 'package.json'))) return dir
+  }
+  return null
+}
+
+function isDirectory(p) {
+  try { return statSync(p).isDirectory() } catch { return false }
 }
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
@@ -87,12 +113,28 @@ if (!dsh) {
   process.exit(2)
 }
 
-const nested = path.join(dsh, 'node_modules', '@deepseek-ai')
-const catalogPath = path.join(nested, 'dsh-tool-cordis', 'lib', 'types', 'api-catalog.js')
-const basePatchPath = path.join(nested, 'dsh-base', 'cordis.patch.yml')
-const basePkgPath = path.join(nested, 'dsh-base', 'package.json')
-for (const p of [catalogPath, basePatchPath, basePkgPath]) {
-  if (!existsSync(p)) { console.error(`缺少真相源: ${p}`); process.exit(2) }
+const scopes = packageScopes(dsh)
+const catalogPath = (() => {
+  for (const pkg of ['dsh-cordis-host-runner', 'dsh-tool-cordis']) {
+    const dir = findPackage(scopes, pkg)
+    if (!dir) continue
+    const p = path.join(dir, 'lib', 'types', 'api-catalog.js')
+    if (existsSync(p)) return p
+  }
+  return null
+})()
+const baseDir = findPackage(scopes, 'dsh-base')
+const basePatchPath = baseDir ? path.join(baseDir, 'cordis.patch.yml') : null
+const basePkgPath = baseDir ? path.join(baseDir, 'package.json') : null
+const appBootDir = findPackage(scopes, 'dsh-app-boot')
+const missing = [
+  !catalogPath && 'api-catalog.js（dsh-cordis-host-runner 或 dsh-tool-cordis）',
+  !basePatchPath && 'dsh-base/cordis.patch.yml',
+  !basePkgPath && 'dsh-base/package.json',
+].filter(Boolean)
+if (missing.length) {
+  console.error(`缺少真相源: ${missing.join(', ')}（--dsh 应指向 @deepseek-ai/dsh 包目录）`)
+  process.exit(2)
 }
 
 const catalog = await import(`file://${catalogPath.replace(/\\/g, '/')}`)
@@ -123,16 +165,30 @@ const frameworkWaterfall = ['loader/patch-context']
 // 宿主侧键（remote / workspaces）由这些包 provide，但不进 api-catalog ——
 // 后者按官方生成脚本的 SERVICE_PAGE 分区只收 harness 面。用于"注入名是否真实存在"
 // 的判定，必须与 catalog 名集合并集使用，否则会把 12 个家族仓的正确 inject 判成未知。
+// 0.4 起 pnpm 会把依赖提升到 dsh 同级的 @deepseek-ai 作用域，且包目录是符号链接；
+// 只扫 <dsh>/node_modules 会漏掉客户端运行时服务。这里扫嵌套与提升两个作用域、
+// 跟随符号链接，并按 realpath 去重。
 const runtimeServices = {}
-for (const pkgDir of readdirSync(nested, { withFileTypes: true })) {
-  if (!pkgDir.isDirectory()) continue
-  const lib = path.join(nested, pkgDir.name, 'lib')
+const packageDirs = new Map()
+for (const scope of scopes) {
+  let entries
+  try { entries = readdirSync(scope, { withFileTypes: true }) } catch { continue }
+  for (const entry of entries) {
+    const dir = path.join(scope, entry.name)
+    if (!isDirectory(dir)) continue
+    let real
+    try { real = realpathSync(dir) } catch { real = dir }
+    if (!packageDirs.has(real)) packageDirs.set(real, entry.name)
+  }
+}
+for (const [pkgPath, pkgName] of packageDirs) {
+  const lib = path.join(pkgPath, 'lib')
   if (!existsSync(lib)) continue
   for (const f of walkJs(lib)) {
     let text
     try { text = readFileSync(f, 'utf8') } catch { continue }
-    for (const m of text.matchAll(/super\(\s*ctx\s*,\s*['"]([A-Za-z_$][\w$]*)['"]/g)) addRuntime(m[1], pkgDir.name)
-    for (const m of text.matchAll(/\.provide\(\s*['"]([A-Za-z_$][\w$]*)['"]/g)) addRuntime(m[1], pkgDir.name)
+    for (const m of text.matchAll(/super\(\s*ctx\s*,\s*['"]([A-Za-z_$][\w$]*)['"]/g)) addRuntime(m[1], pkgName)
+    for (const m of text.matchAll(/\.provide\(\s*['"]([A-Za-z_$][\w$]*)['"]/g)) addRuntime(m[1], pkgName)
   }
 }
 function addRuntime(key, pkg) {
@@ -159,7 +215,7 @@ const data = {
     dshVersion: dshPkg.version,
     dshBaseVersion: basePkg.version,
     appBootVersion: (() => {
-      try { return JSON.parse(readFileSync(path.join(nested, 'dsh-app-boot', 'package.json'), 'utf8')).version } catch { return null }
+      try { return appBootDir ? JSON.parse(readFileSync(path.join(appBootDir, 'package.json'), 'utf8')).version : null } catch { return null }
     })(),
   },
   counts: {
@@ -211,10 +267,12 @@ const banner = `// 由 scripts/refresh-host-surface.mjs 生成 —— 请勿手�
 // 新鲜度门禁: node scripts/refresh-host-surface.mjs --check
 //
 // 数据来源（全部离线可读，不需要 harness checkout、不需要联网）：
-//   dsh-tool-cordis/lib/types/api-catalog.js  —— 官方生成物，头注释自述与 docs/cordis-catalog
-//                                                 "cannot diverge"
+//   dsh-cordis-host-runner/lib/types/api-catalog.js（0.4+；旧宿主为 dsh-tool-cordis）
+//                                             —— 官方生成物，头注释自述与 docs/cordis-catalog
+//                                                "cannot diverge"
 //   dsh-base/cordis.patch.yml                 —— 宿主自带行 id
 //   dsh/package.json                          —— 会被 preflight 判决的 peer 名
+// 运行时服务键扫描嵌套与提升后的 @deepseek-ai 作用域，跟随符号链接。
 `
 
 const body = banner + '\n' + 'export default ' + JSON.stringify(data, null, 2) + '\n'
