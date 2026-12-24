@@ -1,6 +1,6 @@
 {
   "name": "dsh-clinic",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "Zero-dependency static + sandbox smoke detector for DeepSeek Harness (dsh) plugins: package-structure gates (R), cordis contract scans (K), keyless-headless sandbox smoke (D), and ecosystem-listing checks (CC).",
   "author": {
     "name": "PerryLink",
@@ -51,7 +51,7 @@
   ],
   "engines": {
     "node": ">=24.9.0 <25",
-    "dsh": ">=0.3.0-rc.4 <0.5.0-0"
+    "dsh": ">=0.3.0-rc.4 <0.5.0-0 || >=0.4.0-alpha.1 <0.5.0-0"
   },
   "keywords": [
     "dsh",

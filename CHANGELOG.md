@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-24
+
+- Compatibility update for DeepSeek Harness 0.4.0-alpha.1.
+
+
 ## [0.9.0] - 2026-12-24
 
 ### Changed
