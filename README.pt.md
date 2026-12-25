@@ -75,7 +75,7 @@ Consulte [docs/configuration.md](docs/configuration.md) para detalhes completos.
 ## Compatibilidade
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Zero dependências de runtime · Última verificação em `dsh-v0.3.0-rc.4` (2026-12-18)
+DSH `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Zero dependências de runtime · Última verificação em `dsh-v0.3.0-rc.4` (2026-12-18)
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
