@@ -19,6 +19,8 @@ import { addChecks as addCollectionChecks } from './lib/checks-collections.mjs'
 import { quarantineSandbox, redact } from './lib/util.mjs'
 import { locateDshInstall } from './lib/host-surface.mjs'
 import { resolveWorkspaceRoot } from './lib/workspace.mjs'
+import { auditHostEgress } from './lib/egress-audit.mjs'
+import { runGc } from './lib/gc.mjs'
 
 export const name = 'dsh-clinic'
 
@@ -147,6 +149,55 @@ export function apply(ctx) {
         })
         if (!r.ok && r.error) return `检查失败: ${r.error}`
         return withNotes(r.report, r.notes ?? [])
+      },
+    }))
+
+    ctx.effect(() => tools.register({
+      name: 'clinic_egress_audit',
+      description: '只读审计宿主机 cordis.patch.yml 与 DSH_AIRGAPPED=1，输出端到端出境边界报告（WP-04b）',
+      parameters: {
+        type: 'object',
+        properties: {
+          dshHome: { type: 'string', description: '可选 DSH_HOME 路径，默认读取环境变量 DSH_HOME' },
+          profile: { type: 'string', description: '配置 profile 名称，默认 web' },
+        },
+      },
+      output: {
+        schema: { type: 'string' },
+        render(_args, value) { return [{ type: 'text', text: String(value) }] },
+      },
+      async execute(args) {
+        const res = auditHostEgress({
+          dshHome: typeof args?.dshHome === 'string' ? args.dshHome : undefined,
+          profile: typeof args?.profile === 'string' ? args.profile : 'web',
+        })
+        return JSON.stringify(res, null, 2)
+      },
+    }))
+
+    ctx.effect(() => tools.register({
+      name: 'clinic_gc',
+      description: '清理超过 TTL（默认 24 小时）的 .dsh/tmp/<runId>/ 临时目录，支持 dryRun 预览（WP-05b）',
+      parameters: {
+        type: 'object',
+        properties: {
+          roots: { type: 'array', items: { type: 'string' }, description: '要扫描的工作区根目录列表' },
+          ttlHours: { type: 'number', description: '保留时长（小时），默认 24' },
+          dryRun: { type: 'boolean', description: '仅预览不删除，默认 true' },
+        },
+        required: ['roots'],
+      },
+      output: {
+        schema: { type: 'string' },
+        render(_args, value) { return [{ type: 'text', text: String(value) }] },
+      },
+      async execute(args) {
+        const res = runGc({
+          roots: Array.isArray(args?.roots) ? args.roots : [],
+          ttlHours: typeof args?.ttlHours === 'number' ? args.ttlHours : 24,
+          dryRun: args?.dryRun !== false,
+        })
+        return JSON.stringify(res, null, 2)
       },
     }))
   }
