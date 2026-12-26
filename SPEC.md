@@ -41,7 +41,7 @@ than left as an emergent convention, so that a result can be cited as
   version is not falsifiable and should not be treated as evidence.
 - **The canonical gate.** The set of checks a project gates its CI on is its own
   choice and must be stated by that project. The reference project's own gate is
-  `R0, R1, R3, R5, R6, R7, R8, K1–K16` (23 checks), deliberately excluding `R2`
+  `R0, R1, R3, R5, R6, R7, R8, R9, K1–K17` (25 checks), deliberately excluding `R2`
   and `R4`, which read **built** artifacts. A project that gates a different set
   has not thereby conformed to the same claim.
 
@@ -342,6 +342,11 @@ Measured 2026-09-24 across 22 third-party DSH repositories: the caret form is th
 prevailing convention, which is why this check separates the two rather than
 treating every range without a literal `<` as open.
 
+#### R9 — Zero-friction install hygiene (postinstall / dual lockfile / pnpm 11.x config)
+**Requirement.** No `preinstall`/`install`/`postinstall` lifecycle scripts in `package.json`, no simultaneous `package-lock.json` and `pnpm-lock.yaml`, and pnpm 11.x `onlyBuiltDependencies` / `minimumReleaseAge` settings placed in `pnpm-workspace.yaml` rather than legacy `package.json#pnpm` or `.npmrc`.
+**Verdicts.** `fail` (install lifecycle script present) · `warn` (dual lockfile or legacy pnpm config placement, category `policy`) · `pass`.
+**Failure meaning.** Install-time lifecycle hooks violate the zero-friction policy and fail under `--ignore-scripts` or pnpm 11.x build-script approval.
+
 ### 4.2 Group K — static · Cordis contract scan
 
 All `K` checks return `skip` when no source files were discovered (§3.4), and
@@ -525,6 +530,11 @@ forward sampling parameters, so the configured values are silently ignored
 (no error, no effect). `info` is advisory and never counts as a failure. The
 heuristic can miss a request assembled through variables and can flag a config
 type that never reaches a request.
+
+#### K17 — Hot-reload disposal, flat `.role('secret')`, and `Volatile` import
+**Requirement.** Secret schema fields must not nest `.role('secret')` inside `union`/`intersect`/`transform`; `Volatile` must be imported from `@deepseek-ai/cordis` rather than `@deepseek-ai/dsh-core`; `skills.register` and `commands.register` calls should be scoped inside `ctx.effect(...)` or capture their disposer.
+**Verdicts.** `skip` (no source files) · `warn` · `pass`.
+**Failure meaning.** Nested secret roles can fail-open during redaction, wrong `Volatile` imports break at runtime on DSH 0.4.x, and un-disposed registrations leak across hot reloads.
 
 
 ### 4.3 Group D — dynamic · sandbox smoke

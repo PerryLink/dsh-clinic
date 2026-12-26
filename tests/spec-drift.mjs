@@ -95,9 +95,10 @@ const declaredCritical = [...(readme.match(/\*\*`critical`\*\*\s*—\s*currently
 assert('SPEC §4 解析出检测项 ID', declaredIds.length > 0, `declared=${declaredIds.length}`)
 assert(
   // 28 → 33 with the five cross-plugin / cross-repo checks K10–K14;
-  // 33 → 35 with the two host-migration heuristics K15–K16.
-  'SPEC §4 覆盖全部四组（35 项）',
-  declaredIds.length === 35,
+  // 33 → 35 with the two host-migration heuristics K15–K16;
+  // 35 → 37 with R9 (install hygiene) and K17 (hot-reload / secret / Volatile).
+  'SPEC §4 覆盖全部四组（37 项）',
+  declaredIds.length === 37,
   `declared=${declaredIds.length}`,
 )
 

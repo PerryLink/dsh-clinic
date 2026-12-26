@@ -21,6 +21,7 @@ import { locateDshInstall } from './lib/host-surface.mjs'
 import { resolveWorkspaceRoot } from './lib/workspace.mjs'
 import { auditHostEgress } from './lib/egress-audit.mjs'
 import { runGc } from './lib/gc.mjs'
+import { runClinicFix, formatFixPlan } from './lib/fixer.mjs'
 
 export const name = 'dsh-clinic'
 
@@ -200,6 +201,37 @@ export function apply(ctx) {
         return JSON.stringify(res, null, 2)
       },
     }))
+
+    ctx.effect(() => tools.register({
+      name: 'clinic_fix',
+      description: '审批制前置依赖诊断与修复：默认只读预览按 OS 区分的可复制修复命令（支持外部工具如 ffmpeg/rg/LSP 与前置 DSH 插件），仅在显式 execute=true 且 approved=true 时执行',
+      parameters: {
+        type: 'object',
+        properties: {
+          targets: { type: 'array', items: { type: 'string' }, description: '要检查/修复的工具或插件列表（如 ["ffmpeg", "dsh-keyseam"]）' },
+          repo: { type: 'string', description: '可选：插件仓路径，自动从 package.json 识别前置依赖' },
+          profile: { type: 'string', description: 'DSH profile 名称，默认 web' },
+          platform: { type: 'string', enum: ['win32', 'darwin', 'linux'], description: '可选：覆盖目标操作系统平台' },
+          execute: { type: 'boolean', description: '是否请求执行修复命令（默认 false，仅预览）' },
+          approved: { type: 'boolean', description: '是否已获用户显式审批（仅与 execute=true 同时为 true 时才会执行）' },
+        },
+      },
+      output: {
+        schema: { type: 'string' },
+        render(_args, value) { return [{ type: 'text', text: String(value) }] },
+      },
+      async execute(args) {
+        const res = runClinicFix({
+          targets: Array.isArray(args?.targets) ? args.targets : undefined,
+          repoPath: typeof args?.repo === 'string' ? args.repo : null,
+          profile: typeof args?.profile === 'string' ? args.profile : 'web',
+          platform: typeof args?.platform === 'string' ? args.platform : undefined,
+          execute: args?.execute === true,
+          approved: args?.approved === true,
+        })
+        return JSON.stringify(res, null, 2)
+      },
+    }))
   }
 
   const commands = ctx.get('commands')
@@ -218,6 +250,31 @@ export function apply(ctx) {
         } catch (err) {
           return { kind: 'error', text: `doctor 运行失败: ${err.message}` }
         }
+      },
+    }))
+
+    ctx.effect(() => commands.register({
+      name: 'clinic',
+      description: 'dsh-clinic 诊断与审批制修复入口（支持 /clinic fix [--approve] [--repo <路径>] [--profile <name>] [目标...]）',
+      input: { hint: 'fix [--approve] [--repo <路径>] [--profile <name>] [ffmpeg dsh-keyseam ...]' },
+      handler: async (invocation) => {
+        const tokens = (invocation.rawInput ?? '').trim().split(/\s+/).filter(Boolean)
+        if (tokens.length === 0 || tokens[0] !== 'fix') {
+          return { kind: 'error', text: '用法: /clinic fix [--approve] [--repo <插件仓路径>] [--profile <name>] [目标...]' }
+        }
+        let approved = false
+        let repoPath = null
+        let profile = 'web'
+        const targets = []
+        for (let i = 1; i < tokens.length; i++) {
+          const tok = tokens[i]
+          if (tok === '--approve') { approved = true; continue }
+          if (tok === '--repo' && tokens[i + 1]) { repoPath = tokens[++i]; continue }
+          if (tok === '--profile' && tokens[i + 1]) { profile = tokens[++i]; continue }
+          targets.push(tok)
+        }
+        const res = runClinicFix({ targets, repoPath, profile, execute: approved, approved })
+        return { kind: 'success', text: formatFixPlan(res) }
       },
     }))
   }

@@ -137,10 +137,11 @@ assert('stdout 含 "K1 "', base.stdout.includes('K1 '))
 // ── 观测 3：.results 是扁平数组，gated=23、buildDep=2 ──────────────────────
 // gated 从 16 升到 21：K 组新增交叉干扰项 K10–K13 与跨仓项 K14（共 5 项）。
 // 0.8.3 再升到 23：K15（嵌套 activation spec）与 K16（temperature/top_p 误用）。
+// 0.9.x 再升到 25：R9（零摩擦安装卫生）与 K17（热重载释放 / secret / Volatile）。
 assert('.results 是数组', Array.isArray(base.report?.results))
 const gated = results.filter((x) => !/^R[24] /.test(x.name))
 const buildDep = results.filter((x) => /^R[24] /.test(x.name))
-assert('gated 计数 = 23', gated.length === 23, `实际 ${gated.length}`)
+assert('gated 计数 = 25', gated.length === 25, `实际 ${gated.length}`)
 assert('R2/R4 前缀被排除（buildDep=2）', buildDep.length === 2, `实际 ${buildDep.length}`)
 
 // ── 观测 4：gated 条目 status ∈ {pass,warn,info,skip}，干净 fixture 无 fail/error ─
