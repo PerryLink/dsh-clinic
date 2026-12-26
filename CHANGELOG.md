@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.9.2] - 2026-12-26
+
+- feat(checks): add DSH 0.4.0/Cordis 4.x/Node 24 red-team static checks to K7
+
 ## [0.9.1] - 2026-12-24
 
 - Compatibility update for DeepSeek Harness 0.4.0-alpha.1.
