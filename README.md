@@ -8,6 +8,11 @@
 
 > 工具链收敛提示：本工具能力已并入统一开发 CLI `dsh-dev`（新项目推荐直接使用 `npx dsh-dev clinic`）；本仓库保留为历史兼容入口。原名 `@perrylink/dsh-plugin-doctor`；npm 裸名 `dsh-plugin-doctor` 属于其他作者，请勿混淆。
 
+
+### 装完后第一句试试
+
+> 使用 dsh-clinic 对当前工作区执行一次快速检查并输出结构化摘要。
+
 ## 简介
 
 `dsh-clinic` 是面向 DeepSeek Harness 插件的零依赖静态检查与无钥沙箱冒烟检测器：将质量核验拆分为四层可判读检查（`R` 包结构、`K` Cordis v4 契约、`D` 一次性沙箱冒烟、`CC` 生态集合站清单）以及补充宿主契约 `X`，输出六态结论（`pass` / `warn` / `info` / `skip` / `fail` / `error`）与七个确定性退出码（`0`–`6`）。
@@ -27,6 +32,11 @@ npx dsh-clinic --repo . --no-smoke --only R,K
 ```
 
 3. 在 GitHub Actions 中作为只读门禁使用：直接引用仓库根目录的 `action.yml`（`uses: PerryLink/dsh-clinic@main`）或随包发布的 `plugin-doctor.yml`。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -75,7 +85,7 @@ npx dsh-clinic --repo . --no-smoke --only R,K
 ## 兼容性
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 零运行时依赖 · 最近核验 `dsh-v0.4.0-alpha.1`（2026-12-24）
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 零运行时依赖 · 最近核验 `dsh-v0.4.0-rc.1`（2026-12-24）
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

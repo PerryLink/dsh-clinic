@@ -62,7 +62,8 @@
     "lint",
     "verification",
     "smoke-test",
-    "插件核验"
+    "插件核验",
+    "perrylink"
   ],
   "license": "Apache-2.0",
   "repository": {
@@ -105,6 +106,9 @@
         "status": "not-measured",
         "evidence": null
       }
-    }
+    },
+    "capabilities": [
+      "tools:register"
+    ]
   }
 }

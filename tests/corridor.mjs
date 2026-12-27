@@ -124,9 +124,9 @@ check('parseRange("||") → null', parseRange('||'), null)
   // 官方至今**没有**发布 0.2.x 稳定版 —— 这是事实，不是 bug。测试钉住它，
   // 免得以后有人"顺手"把 0.2.0 加进清单，从而让 latestStable 谎报一个不存在的版本。
   check('currentHosts().latestStable 为 null（0.2 线尚无稳定发布）', cur.latestStable, null)
-  check(`currentHosts().latest 是最高的已发布版本（${cur.latest}）`, cur.latest, '0.4.0-alpha.1')
+  check(`currentHosts().latest 是最高的已发布版本（${cur.latest}）`, cur.latest, '0.4.0-rc.1')
   check('currentHosts().latestPrerelease 是预发布版', /-/.test(cur.latestPrerelease ?? ''), true)
-  check('currentHosts().latestPrerelease 也是 0.4.0-alpha.1', cur.latestPrerelease, '0.4.0-alpha.1')
+  check('currentHosts().latestPrerelease 也是 0.4.0-rc.1', cur.latestPrerelease, '0.4.0-rc.1')
   // 既有行必须保留：0.2.1-alpha.1 仍是真实存在过的宿主，只是不再是最高版本。
   check('PUBLISHED_HOST_VERSIONS 仍含 0.2.1-alpha.1（保留既有行）', PUBLISHED_HOST_VERSIONS.includes('0.2.1-alpha.1'), true)
   check('PUBLISHED_HOST_VERSIONS 含 0.2.2-rc.1 / rc.2 / rc.3',
