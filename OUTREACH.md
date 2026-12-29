@@ -260,7 +260,7 @@ and a silent drift is the failure class this project exists to catch.
 | repository | why not |
 |---|---|
 | `dsh-catalog`, `dsh-plugin-certification` | no `dsh.bundle.patch` — ineligible |
-| `dsh-kit`, `dsh-plugin-portal` | no `package.json` — not an installable package |
+| `perrylink-dsh-kit`, `dsh-plugin-portal` | no `package.json` — not an installable package |
 | `dsh-personal-directive` | withdrawn from the DSH ecosystem |
 | `dsh-plugin-upgrade-015` | **retired 2026-10-05 — no gate is the correct end state** (owner ruling; see below) |
 | `dsh-plugin-upgrade-016` | **retired — no gate is the correct end state** (see below) |
@@ -278,7 +278,7 @@ corridor in as `legC`") and notes that the `legC` card still called itself by th
 `dsh-plugin-upgrade-016` name. Adding a gate to a retired package would be theatre.
 
 Nothing else in the ungated set is archived. The rest are not installable plugin
-bundles at all — `dsh-catalog` is a catalogue source, `dsh-kit` a starter pack,
+bundles at all — `dsh-catalog` is a catalogue source, `perrylink-dsh-kit` a starter pack,
 `dsh-plugin-portal` a portal renderer, `dsh-plugin-certification` a spec and
 registry — and R1's requirement is `dsh.bundle.patch`, which does not apply to
 them. `dsh-personal-directive` is withdrawn from the ecosystem.

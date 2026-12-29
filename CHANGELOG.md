@@ -156,7 +156,7 @@
 
 - **`workspaceRoot` was derived from the install location, which is not a
   workspace once the package is installed as a bundle.** The host half hard-coded
-  `path.resolve(import.meta.dirname, '..')`. `dsh-kit/plugins.txt` installs this
+  `path.resolve(import.meta.dirname, '..')`. `perrylink-dsh-kit/plugins.txt` installs this
   package from npm as `@perrylink/dsh-plugin-doctor`, so that expression resolves
   to `<profile>/node_modules/@perrylink` (npm's flat layout) or
   `<profile>/node_modules` (pnpm's real path under `.pnpm/`) — never the family
