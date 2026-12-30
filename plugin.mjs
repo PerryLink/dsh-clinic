@@ -117,6 +117,7 @@ function withNotes(report, notes) {
 }
 
 export function apply(ctx) {
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   const tools = ctx.get('tools')
   if (tools) {
     ctx.effect(() => tools.register({
@@ -134,6 +135,7 @@ export function apply(ctx) {
         },
         required: ['repo'],
       },
+      isConcurrencySafe: (args) => !args?.smoke,
       output: {
         schema: { type: 'string' },
         render(args, value) {
@@ -163,6 +165,7 @@ export function apply(ctx) {
           profile: { type: 'string', description: '配置 profile 名称，默认 web' },
         },
       },
+      isConcurrencySafe: () => true,
       output: {
         schema: { type: 'string' },
         render(_args, value) { return [{ type: 'text', text: String(value) }] },
@@ -188,6 +191,7 @@ export function apply(ctx) {
         },
         required: ['roots'],
       },
+      isConcurrencySafe: (args) => args?.dryRun !== false,
       output: {
         schema: { type: 'string' },
         render(_args, value) { return [{ type: 'text', text: String(value) }] },
@@ -216,6 +220,7 @@ export function apply(ctx) {
           approved: { type: 'boolean', description: '是否已获用户显式审批（仅与 execute=true 同时为 true 时才会执行）' },
         },
       },
+      isConcurrencySafe: (args) => !(args?.execute === true && args?.approved === true),
       output: {
         schema: { type: 'string' },
         render(_args, value) { return [{ type: 'text', text: String(value) }] },

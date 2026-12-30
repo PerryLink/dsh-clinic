@@ -11,7 +11,7 @@
 
 ### 装完后第一句试试
 
-> 使用 dsh-clinic 对当前工作区执行一次快速检查并输出结构化摘要。
+> 运行 `/doctor ./my-plugin` 或调用 `plugin_doctor` 对当前插件仓库执行 `R`（包结构）与 `K`（Cordis v4 + 0.4.1 PTC 契约）静态体检。
 
 ## 简介
 
@@ -40,10 +40,10 @@ npx dsh-clinic --repo . --no-smoke --only R,K
 
 ## 核心能力
 
-- **R｜包结构门禁（`R0`–`R8`）**：核查基础字段、激活门 `dsh.bundle.patch`、tarball 完整性、`cordis.patch.yml` 结构、入口导出、依赖口径、`engines` 范围与 `files` 白名单。
-- **K｜Cordis 契约扫描（`K1`–`K16`）**：检测未声明 `inject`、`ctx` 序列化红线、未包 `ctx.effect` 的监听器/定时器、v3 遗留 API、嵌套 activation spec（`K15`）等。
+- **R｜包结构门禁（`R0`–`R9`）**：核查基础字段、激活门 `dsh.bundle.patch`、tarball 完整性、`cordis.patch.yml` 结构、入口导出、依赖口径、Node `^24.22.3 || >=26.13.1` 引擎基线（`R6`）、`files` 白名单、旧 rc peer 残留（`R8`）与零摩擦安装卫生（`R9`，禁 `postinstall` / 双锁文件 / `pnpm 11.x`）。
+- **K｜Cordis 契约扫描（`K1`–`K17`）**：检测未声明 `inject`、`ctx` 序列化红线、未包 `ctx.effect` 的监听器/定时器、v3 遗留 API（`K7`）、waterfall `next()` 委托（`K10`，含 `tools/ptc-dispatch-log`）、内置及 PTC 保留工具名遮蔽（`K11`）、嵌套 activation spec（`K15`）以及热重载释放 / `.role("secret")` 扁平化 / Volatile 导入（`K17`）。
 - **D｜无钥沙箱冒烟（`D0`–`D3`、`D9`）**：在临时目录执行 `npm pack`、`dsh plugin add`、`--dump-config` 与无钥 headless 启动，验证组合能顺利引导至模型请求阶段。
-- **CC｜生态目录清单（`CC1`–`CC5`）**：校验认证注册表、目录站约束、`dshWorkshop` 与套件门禁；同时提供 `--format check` 三值契约视图与防静默通过（未知分组退出码 `2`，整组未真跑退出码 `6`）。
+- **CC｜生态目录清单（`CC1`–`CC5`）与 X｜宿主契约（`X1`–`X5`）**：校验认证注册表、目录站约束、`dshWorkshop`、套件门禁与真实宿主版本求交；提供 `--format check` 三值契约视图与防静默通过（未知分组退出码 `2`，整组未真跑退出码 `6`）。
 
 ## 工作原理
 
@@ -85,7 +85,7 @@ npx dsh-clinic --repo . --no-smoke --only R,K
 ## 兼容性
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · 零运行时依赖 · 最近核验 `dsh-v0.4.0-rc.1`（2026-12-24）
+DSH `>=0.4.0-rc.1 <0.5.0-0`（已对齐 `0.4.1-alpha.1` `R0–R9` / `K1–K17` 规则与 fiber disposed 守卫）· Node `^24.22.3 || >=26.13.1` · 零运行时依赖 · 最近核验 `dsh-v0.4.1-alpha.1`（2026-12-29）
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

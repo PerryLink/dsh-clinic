@@ -160,7 +160,7 @@ framework/cordis-tutorial 文档 + v3 `@cordisjs/core@3.10.2` d.ts 差异。cord
   `cannot set property ... without provide`）；同隔离域重复 provide 抛 `service "x" has been registered at ...`；
   provide 卸载链先 `await Promise.allSettled(依赖方.await())` 再清理自身。
 - **生命周期**：`ctx.effect(() => disposer)` 立即执行、disposer 逆序、双调 no-op、卸载后注册抛
-  `CordisError('INACTIVE_EFFECT')`；多个异步 disposer **并发**执行（顺序敏感的 teardown 必须写在同一个
+  `FiberError('NOT_LIVE' | 'DISPOSED')`（0.4.1-alpha.1 前为 `CordisError('INACTIVE_EFFECT')`）；多个异步 disposer **并发**执行（顺序敏感的 teardown 必须写在同一个
   disposer 内串行 await）；`ctx.on/plugin/provide/accessor/mixin` 皆 effect 返回 disposer；状态机
   `PENDING→LOADING→ACTIVE→UNLOADING→DISPOSED`（`LOADING↘FAILED`），迁移发 `internal/status`；**FAILED 后依赖
   变化不复活，只能 `update()`**（rc.9 #98）；`fiber.await()/restart()/update()/state/getEffects()` 为诊断接口。
