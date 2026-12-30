@@ -110,5 +110,8 @@
     "capabilities": [
       "tools:register"
     ]
+  },
+  "peerDependencies": {
+    "@perrylink/dsh-core": "^0.1.0"
   }
 }

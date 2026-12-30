@@ -22,6 +22,7 @@ import { resolveWorkspaceRoot } from './lib/workspace.mjs'
 import { auditHostEgress } from './lib/egress-audit.mjs'
 import { runGc } from './lib/gc.mjs'
 import { runClinicFix, formatFixPlan } from './lib/fixer.mjs'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 export const name = 'dsh-clinic'
 
@@ -117,7 +118,7 @@ function withNotes(report, notes) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
+  if (!isFiberLive(ctx)) return
   const tools = ctx.get('tools')
   if (tools) {
     ctx.effect(() => tools.register({
