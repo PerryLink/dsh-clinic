@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "插件医生",
+    "description": "面向 DeepSeek Harness 插件的零依赖静态检查与无钥沙箱冒烟检测器：覆盖 R 包结构、K Cordis 契约、D 沙箱冒烟与 CC 生态清单。",
+    "detail": "docs/MARKET-zh.md"
+  }
+}

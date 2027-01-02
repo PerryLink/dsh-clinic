@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Plugin Clinic",
+    "description": "Zero-dependency static and keyless-sandbox smoke detector for DeepSeek Harness plugins covering R package gates, K Cordis contracts, D sandbox smoke, and CC ecosystem checks.",
+    "detail": "docs/MARKET-en.md"
+  }
+}

@@ -16,6 +16,7 @@
   "main": "./plugin.mjs",
   "exports": {
     ".": "./plugin.mjs",
+    "./locale/*.json": "./locale/*.json",
     "./package.json": "./package.json"
   },
   "bin": {
@@ -32,10 +33,16 @@
     ".github/actions/",
     "scripts/refresh-host-surface.mjs",
     "README.md",
-    "README.en.md",
-    "README.es.md",
-    "README.pt.md",
-    "README.hi.md",
+    "README-en.md",
+    "README-zh-TW.md",
+    "README-ja.md",
+    "README-ko.md",
+    "README-hi.md",
+    "README-es.md",
+    "README-pt.md",
+    "README-fr.md",
+    "README-de.md",
+    "README-ru.md",
     "FOR-ADOPTERS.md",
     "CHANGELOG.md",
     "SURVEY.md",
@@ -47,6 +54,7 @@
     "NOTICE",
     "docs/*.md",
     "docs/assets/*",
+    "locale/*.json",
     "MIGRATION.md"
   ],
   "engines": {
@@ -83,6 +91,7 @@
     "check:cross-repo": "node scripts/check-cross-repo.mjs",
     "test": "node --check doctor.mjs && node --check plugin.mjs && node --check lib/framework.mjs && node --check lib/util.mjs && node --check lib/workspace.mjs && node --check lib/checks-package.mjs && node --check lib/checks-cordis.mjs && node --check lib/checks-runtime.mjs && node --check lib/checks-smoke.mjs && node --check lib/checks-collections.mjs && node --check lib/compat.mjs && node --check lib/semver-lite.mjs && node --check lib/host-lines.mjs && node --check lib/host-surface.mjs && node --check lib/host-surface.data.mjs && node --check lib/removed-seams.mjs && node --check lib/fixer.mjs && node --check scripts/badge.mjs && node --check scripts/verify.mjs && node --check scripts/check-cross-repo.mjs && node --check scripts/check-release-health.mjs && node --check scripts/refresh-host-surface.mjs && node --check tests/selftest.mjs && node --check tests/contract.mjs && node --check tests/checks-migrations.mjs && node --check tests/spec-drift.mjs && node --check tests/spec-id-token.mjs && node --check tests/spec-drift-meta.mjs && node --check tests/compat.mjs && node --check tests/corridor.mjs && node --check tests/degrade-visibility.mjs && node --check tests/fixer.test.mjs && node tests/corridor.mjs && node tests/selftest.mjs && node tests/contract.mjs && node tests/checks-migrations.mjs && node tests/degrade-visibility.mjs && node tests/spec-drift.mjs && node tests/spec-drift-meta.mjs && node tests/compat.mjs && node --check lib/standards.mjs && node tests/standards.mjs && node tests/round2.mjs && node tests/round3.mjs && node --test tests/fixer.test.mjs",
     "test:host-surface": "node scripts/refresh-host-surface.mjs --check",
+    "check": "pnpm test && pnpm run check:readmes && pnpm run test:host-surface",
     "prepublishOnly": "npm test",
     "verify:registry": "node scripts/verify.mjs",
     "badge": "node scripts/badge.mjs"
